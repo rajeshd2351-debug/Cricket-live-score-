@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRICKET LIVE</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#101827;
+ color:white;
+}
+header{
+ background:#087b50;
+ padding:22px 15px;
+ text-align:center;
+}
+header h1{margin:0;font-size:30px}
+header p{margin:8px 0 0}
+nav{
+ display:flex;
+ overflow-x:auto;
+ background:#1c293b;
+ padding:12px 5px;
+ gap:8px;
+}
+nav button{
+ background:#304157;
+ color:white;
+ border:0;
+ padding:12px 16px;
+ border-radius:8px;
+ white-space:nowrap;
+}
+nav button.active{background:#08a66a}
+.container{padding:15px;max-width:850px;margin:auto}
+h2{color:#25d995}
+.card{
+ background:#202f43;
+ padding:18px;
+ border-radius:12px;
+ margin:15px 0;
+ border:1px solid #35465c;
+}
+.live{color:#35ed9c;font-weight:bold}
+.score{font-size:24px;font-weight:bold;margin:12px 0}
+.muted{color:#b8c5d5}
+.tag{
+ background:#087b50;
+ padding:5px 10px;
+ border-radius:15px;
+ font-size:12px;
+}
+table{width:100%;border-collapse:collapse}
+td,th{padding:12px;border-bottom:1px solid #405066;text-align:left}
+footer{text-align:center;padding:25px;color:#9eacbd}
+.page{display:none}
+.page.active{display:block}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🏏 CRICKET LIVE</h1>
+<p>Live Cricket Scores & Updates</p>
+</header>
+
+<nav>
+<button class="active" onclick="showPage('home',this)">Home</button>
+<button onclick="showPage('matches',this)">Matches</button>
+<button onclick="showPage('india',this)">India</button>
+<button onclick="showPage('mumbai',this)">Mumbai</button>
+<button onclick="showPage('points',this)">Points Table</button>
+<button onclick="showPage('squads',this)">Squads</button>
+</nav>
+
+<div class="container">
+
+<section id="home" class="page active">
+<h2>🏆 Welcome to Cricket Live</h2>
+<div class="card">
+<span class="tag">CRICKET UPDATES</span>
+<h2>Live Cricket Center</h2>
+<p class="muted">Your destination for cricket scores, teams and schedules.</p>
+</div>
+<h2>Featured Matches</h2>
+<div class="card">
+<span class="live">● LIVE SCORE</span>
+<h3>🇮🇳 India vs Australia</h3>
+<div class="score">IND 🏏 VS AUS</div>
+<p class="muted">Live score will appear here when data is connected.</p>
+</div>
+</section>
+
+<section id="matches" class="page">
+<h2>📅 Match Center</h2>
+<div class="card">
+<h3>India vs Australia</h3>
+<p>International Cricket</p>
+<p class="muted">Score updates coming soon</p>
+</div>
+<div class="card">
+<h3>Mumbai vs Other Teams</h3>
+<p>Domestic Cricket</p>
+<p class="muted">Match details coming soon</p>
+</div>
+</section>
+
+<section id="india" class="page">
+<h2>🇮🇳 India Cricket</h2>
+<div class="card">
+<h3>Team India</h3>
+<p>International matches and updates.</p>
+<p class="muted">Squad and scores coming soon.</p>
+</div>
+</section>
+
+<section id="mumbai" class="page">
+<h2>🔵 Mumbai Cricket</h2>
+<div class="card">
+<h3>Mumbai Team</h3>
+<p>Vijay Hazare Trophy</p>
+<p>Ranji Trophy</p>
+<p>Syed Mushtaq Ali Trophy</p>
+</div>
+</section>
+
+<section id="points" class="page">
+<h2>📊 Points Table</h2>
+<div class="card">
+<table>
+<tr><th>Team</th><th>Played</th><th>Points</th></tr>
+<tr><td>Mumbai</td><td>-</td><td>-</td></tr>
+<tr><td>Delhi</td><td>-</td><td>-</td></tr>
+<tr><td>Baroda</td><td>-</td><td>-</td></tr>
+</table>
+<p class="muted">Official points table data will be connected later.</p>
+</div>
+</section>
+
+<section id="squads" class="page">
+<h2>👥 Team Squads</h2>
+<div class="card">
+<h3>India Squad</h3>
+<p>Player details coming soon.</p>
+</div>
+<div class="card">
+<h3>Mumbai Squad</h3>
+<p>Player details coming soon.</p>
+</div>
+</section>
+
+</div>
+
+<footer>
+<p>🏏 CRICKET LIVE</p>
+<p>All Cricket Updates in One Place</p>
+</footer>
+
+<script>
+function showPage(id,btn){
+ document.querySelectorAll('.page').forEach(p=>{
+  p.classList.remove('active');
+ });
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>{
+  b.classList.remove('active');
+ });
+ btn.classList.add('active');
+}
+</script>
+
+</body>
+</html>
